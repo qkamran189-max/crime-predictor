@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}
+<div class="card"><h2>Make a prediction</h2>
+<form action="{{ url_for('predict') }}" method="post">
+<label>Target model</label><select name="target"><option>Crime Type</option><option>Area</option><option>Arrest Status</option></select>
+<label>Date & Time</label><input type="datetime-local" name="dt" required>
+<label>Area</label><input type="text" name="area" required>
+<label>Location</label><input type="text" name="location" placeholder="Street / block (optional)">
+<p><button class="btn" type="submit">Predict</button></p>
+</form>{% if result %}<h3>Result</h3><div class="card"><p><strong>Prediction:</strong> {{ result.prediction }}</p><p><strong>Class probabilities:</strong></p><pre><code>{{ result.proba }}</code></pre></div>{% endif %}
+</div>{% endblock %}

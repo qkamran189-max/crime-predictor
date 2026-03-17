@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<div class="card"><h2>Train model</h2>
+<form action="{{ url_for('train') }}" method="post">
+<label>Target to predict</label>
+<select name="target"><option>Crime Type</option><option>Area</option><option>Arrest Status</option></select>
+<p><button class="btn" type="submit">Train</button></p>
+</form>{% if report %}<h3>Training report</h3><pre><code>{{ report }}</code></pre>{% endif %}
+</div>{% endblock %}

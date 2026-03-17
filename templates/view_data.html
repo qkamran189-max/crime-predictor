@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<div class="card"><h2>Sample dataset (first 50 rows)</h2><div style="overflow:auto;max-height:60vh">
+<table class="table"><thead><tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in rows %}<tr>{% for c in columns %}<td>{{ row[c] }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+</div></div>{% endblock %}

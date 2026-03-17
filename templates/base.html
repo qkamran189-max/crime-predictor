@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or 'Crime Predictor' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header><div class="container"><h1>Crime Predictor (Flask)</h1></div></header>
+  <main class="container">
+    {% with messages = get_flashed_messages() %}{% if messages %}<div class="card" style="border-left:4px solid #0b5cab;background:#eef5ff">{% for m in messages %}<p>{{ m }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer><div class="container">&copy; 2026 Crime Predictor Demo</div></footer>
+</body>
+</html>
